@@ -1,0 +1,2 @@
+# obsidian
+My Note Obsidian
