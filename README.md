@@ -1,18 +1,12 @@
 # 📦 Obsidian Vault — Master Blueprint
 
-Dokumen Master Blueprint lengkap (updated) yang sudah disesuaikan dengan direktori vault aslimu di `~/Obsidian` (`/home/gh0st4n/Obsidian/`). File `.gitignore` dan `AGENTS.md` sudah terpasang rapi di dalamnya.
-
-> **Konvensi penamaan:** semua folder & file memakai kebab-case tanpa spasi, `&`, atau tanda kurung — aman diketik di terminal Linux tanpa tanda kutip.
-
----
-
 ## Bagian 1: Struktur Folder Lengkap (`~/Obsidian`)
 
 ```text
 📦 ~/Obsidian/
-├── 📁 .obsidian/                      # Konfigurasi & plugin Obsidian (sudah ada)
-├── 📄 .gitignore                      # Pengecualian Git (sudah ada)
-├── 📄 AGENTS.md                       # Instruksi aturan vault khusus AI gh0st-Pi (sudah ada)
+├── 📁 .obsidian/
+├── 📄 .gitignore
+├── 📄 AGENTS.md
 │
 ├── 📁 00-Dashboard/
 │   ├── 📁 Daily-Notes/
@@ -61,8 +55,6 @@ Dokumen Master Blueprint lengkap (updated) yang sudah disesuaikan dengan direkto
 
 ### Perintah Sekali Jalan untuk Melengkapi Isi `~/Obsidian`
 
-Karena `~/Obsidian`, `.gitignore`, dan `AGENTS.md` sudah ada di sistemmu, jalankan perintah ini di terminal untuk membuat seluruh sisa folder `00`–`99` beserta file kosongnya — tanpa quote, tanpa menimpa file yang sudah ada:
-
 ```bash
 mkdir -p ~/Obsidian && cd ~/Obsidian && mkdir -p \
   00-Dashboard/Daily-Notes \
@@ -86,6 +78,8 @@ mkdir -p ~/Obsidian && cd ~/Obsidian && mkdir -p \
   99-System/Templates
 
 cd ~/Obsidian && touch \
+  .gitignore \
+  AGENTS.md \
   00-Dashboard/Master-Dashboard.md \
   00-Dashboard/Finance-MOC.md \
   00-Dashboard/Dev-AI-MOC.md \
@@ -99,25 +93,25 @@ cd ~/Obsidian && touch \
   99-System/Templates/Template-AI.md
 ```
 
----
-
 ## Bagian 2: Daftar Plugin & Konfigurasi Obsidian
 
 ### A. 13 Plugin Komunitas Inti
 
-1. **Dataview** — Query database otomatis (tabel progres & kalkulasi cash flow).
-2. **Templater** — Mesin pengisi template & tanggal otomatis.
-3. **QuickAdd** — Pintasan hotkey untuk mencatat transaksi atau ide kilat.
-4. **Tasks** — Pengumpul seluruh checklist (`- [ ]`) lintas folder.
-5. **Calendar** — Widget kalender di sidebar kanan.
-6. **Periodic Notes** — Siklus catatan harian (`YYYY-MM-DD`), mingguan, dan bulanan.
-7. **ICS** — Sinkronisasi satu arah jadwal Google Calendar (`.ics`) ke Daily Note.
-8. **Execute Code** — Menjalankan skrip Python, Bash, C/C++, Go langsung di blok kode.
-9. **Excalidraw** — Diagram arsitektur, alur memori RE, dan attack vector.
-10. **Pi IDE** — Menghubungkan blok teks editor Obsidian ke terminal Pi Agent (gh0st-Pi).
-11. **Copilot** — Panel chat AI di sidebar Obsidian (sambungkan ke endpoint lokal llama.cpp dari gh0st-Pi, misal `http://localhost:8080/v1`).
-12. **Smart Connections** — Pencarian keterkaitan semantik antarcatatan 100% offline.
-13. **Obsidian Git** — Auto-commit dan push/pull dari `~/Obsidian` ke repositori GitHub private.
+| No | Plugin | Fungsi |
+|---:|---|---|
+| 1 | **Dataview** | Query database otomatis: tabel progres dan kalkulasi cash flow. |
+| 2 | **Templater** | Mesin pengisi template dan tanggal otomatis. |
+| 3 | **QuickAdd** | Pintasan hotkey untuk mencatat transaksi atau ide kilat. |
+| 4 | **Tasks** | Pengumpul seluruh checklist (`- [ ]`) lintas folder. |
+| 5 | **Calendar** | Widget kalender di sidebar kanan. |
+| 6 | **Periodic Notes** | Siklus catatan harian (`YYYY-MM-DD`), mingguan, dan bulanan. |
+| 7 | **ICS** | Sinkronisasi satu arah jadwal Google Calendar (`.ics`) ke Daily Note. |
+| 8 | **Execute Code** | Menjalankan skrip Python, Bash, C/C++, Go langsung di blok kode. |
+| 9 | **Excalidraw** | Diagram arsitektur, alur memori RE, dan attack vector. |
+| 10 | **Pi IDE** | Menghubungkan blok teks editor Obsidian ke terminal Pi Agent (`gh0st-Pi`). |
+| 11 | **Copilot** | Panel chat AI di sidebar Obsidian; sambungkan ke endpoint lokal `llama.cpp` dari `gh0st-Pi`, misalnya `http://localhost:8080/v1`. |
+| 12 | **Smart Connections** | Pencarian keterkaitan semantik antarcatatan 100% offline. |
+| 13 | **Obsidian Git** | Auto-commit dan push/pull dari `~/Obsidian` ke repositori GitHub private. |
 
 ### B. Pengaturan Wajib di Menu Settings Obsidian
 
@@ -129,12 +123,10 @@ cd ~/Obsidian && touch \
   - Template: `99-System/Templates/Template-Daily.md`
   - Folder: `00-Dashboard/Daily-Notes`
 - **Obsidian Git**:
-  - Vault backup interval: `10` (menit)
+  - Vault backup interval: `10` menit
   - Auto pull on startup: `ON`
   - Pull updates on startup: `ON`
 - **ICS**: masukkan *Secret address in iCal format* (`.ics`) dari Google Calendar → Settings and sharing → Integrate calendar.
-
----
 
 ## Bagian 3: Isi File Konfigurasi Sistem (`~/Obsidian`)
 
@@ -147,14 +139,15 @@ cd ~/Obsidian && touch \
 .DS_Store
 ```
 
-### 2. `~/Obsidian/AGENTS.md` (Instruksi Khusus gh0st-Pi / Pi Agent)
+### 2. `~/Obsidian/AGENTS.md` — Instruksi Khusus `gh0st-Pi` / Pi Agent
 
-```markdown
+````markdown
 # Vault Architecture & Rules for AI Agent (gh0st-Pi)
 
-Anda beroperasi di dalam Vault Obsidian pribadi (`~/Obsidian`) dengan 5 domain utama. Patuhi aturan berikut setiap kali membaca, mencari, atau membuat file baru:
+Anda beroperasi di dalam Vault Obsidian pribadi (`~/Obsidian`) dengan 5 domain utama. Patuhi aturan berikut setiap kali membaca, mencari, atau membuat file baru.
 
 ## 1. Struktur Folder & Penempatan
+
 - `00-Dashboard/`: Hanya untuk index/MOC dan `Daily-Notes/` (`YYYY-MM-DD.md`). Jangan buat catatan riset mentah di sini.
 - `01-Keuangan/`: `01.1-Cashflow` (transaksi harian), `01.2-Bisnis`, `01.3-Investasi`.
 - `02-Dev-Personal/`: `02.1-Belajar-Riset`, `02.2-Projek-Mandiri`, `02.3-Kontribusi`.
@@ -164,18 +157,19 @@ Anda beroperasi di dalam Vault Obsidian pribadi (`~/Obsidian`) dengan 5 domain u
 - `99-System/`: `Templates/` dan `Attachments/`.
 
 ## 2. Standar YAML Frontmatter Wajib
+
 Setiap file Markdown baru yang Anda buat WAJIB memiliki header YAML di baris paling atas sesuai domainnya:
+
 - Format tanggal: `YYYY-MM-DD`
 - Nilai `domain`: `finance`, `dev-personal`, `t4nlabs`, `cybersec`, `ai`
 - Nilai `status`: `idea`, `in-progress`, `done`, `archived`
 
 ## 3. Aturan Khusus Cyber Security & Coding
+
 - Saat menulis laporan Reverse Engineering atau Web Hacking ke `04.3-Writeups-Labs/`, gunakan struktur: **Target Info → Recon → Vulnerability/Analysis → Exploitation → Remediation**.
 - Jangan pernah mengubah isi file di dalam `99-System/Templates/` kecuali diminta secara eksplisit.
-- Seluruh nama folder & file baru WAJIB kebab-case tanpa spasi, `&`, atau tanda kurung.
-```
-
----
+- Seluruh nama folder dan file baru WAJIB kebab-case tanpa spasi, `&`, atau tanda kurung.
+````
 
 ## Bagian 4: Isi 6 File Template (`~/Obsidian/99-System/Templates/`)
 
@@ -189,17 +183,21 @@ type: daily-log
 # 📅 <% tp.date.now("dddd, DD MMMM YYYY") %>
 
 ## 🗓️ Agenda Google Calendar Hari Ini
+
 <% tp.plugins.ics.getEvents(tp.date.now("YYYY-MM-DD")) %>
 
 ## ⏱️ Fokus & Timeblocking
+
 - **Pagi / Siang (Dev Personal & AI):** 
 - **Sore (Cyber Security - RE/VR / Web):** 
 - **Malam (Komunitas T4nLabs):** 
 
 ## 💰 Quick Cashflow Log
-- (Catat transaksi kilat atau tautkan catatan di `01.1-Cashflow`)
+
+- Catat transaksi kilat atau tautkan catatan di `01.1-Cashflow`.
 
 ## ✅ Tugas Jatuh Tempo Hari Ini
+
 ```tasks
 due on <% tp.date.now("YYYY-MM-DD") %>
 not done
@@ -242,12 +240,15 @@ tags: [dev]
 # <% tp.file.title %>
 
 ## 🎯 Tujuan & Arsitektur
+
 - 
 
 ## 🛠️ To-Do & Fitur
+
 - [ ] Setup environment
 
 ## 📝 Log & Catatan Teknis
+
 - 
 ````
 
@@ -266,12 +267,15 @@ tags: [t4nlabs]
 # [T4nLabs] <% tp.file.title %>
 
 ## 📌 Ringkasan & Objektif
+
 - 
 
 ## 📋 Action Items
+
 - [ ] 
 
 ## 🔗 Referensi Materi / Riset Terkait
+
 - 
 ````
 
@@ -290,17 +294,21 @@ tags: [cybersec]
 # <% tp.file.title %>
 
 ## 🔍 1. Target Info & Recon
+
 - 
 
 ## 🧠 2. Vulnerability Analysis / Binary Behavior
+
 - 
 
 ## 💥 3. Exploitation / Proof of Concept (PoC)
+
 ```bash
 # Payload / Command
 ```
 
 ## 🛡️ 4. Remediation & Key Takeaways
+
 - 
 ````
 
@@ -318,18 +326,19 @@ tags: [ai]
 # <% tp.file.title %>
 
 ## 🤖 Konsep / Konfigurasi Model
+
 - 
 
 ## 💬 System Prompt / Workflow
+
 ```text
 Tulis system prompt atau alur agent di sini...
 ```
 
 ## 📊 Hasil Uji & Evaluasi
+
 - 
 ````
-
----
 
 ## Bagian 5: Isi `~/Obsidian/00-Dashboard/Master-Dashboard.md`
 
@@ -337,11 +346,16 @@ Tulis system prompt atau alur agent di sini...
 # 🚀 MASTER COMMAND CENTER
 
 ## 📌 Navigasi Domain Utama
-- [[Finance-MOC|Finance MOC]] | [[Dev-AI-MOC|Dev & AI MOC]] | [[T4nLabs-Hub|T4nLabs Hub]] | [[CyberSec-MOC|CyberSec MOC]]
+
+- [[Finance-MOC|Finance MOC]]
+- [[Dev-AI-MOC|Dev & AI MOC]]
+- [[T4nLabs-Hub|T4nLabs Hub]]
+- [[CyberSec-MOC|CyberSec MOC]]
 
 ---
 
 ## 🔥 Projek & Riset Aktif (Semua Domain)
+
 ```dataview
 TABLE domain AS "Domain", sub_domain AS "Kategori", created AS "Tanggal"
 WHERE status = "in-progress"
@@ -351,6 +365,7 @@ SORT created DESC
 ---
 
 ## 💰 Ringkasan Cashflow Terbaru (`01.1-Cashflow`)
+
 ```dataview
 TABLE arus_kas AS "Arus", kategori AS "Kategori", nominal AS "Nominal (Rp)", created AS "Tanggal"
 FROM "01-Keuangan/01.1-Cashflow"
@@ -361,6 +376,7 @@ LIMIT 10
 ---
 
 ## ⏳ Tugas Mendatang (7 Hari ke Depan)
+
 ```tasks
 not done
 due before in 7 days
