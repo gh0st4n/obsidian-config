@@ -1,4 +1,20 @@
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.trash/
+# --- Obsidian: jangan commit workspace/user-specific state ---
+Obsidian/.obsidian/workspace.json
+Obsidian/.obsidian/workspace-mobile.json
+Obsidian/.obsidian/cache
+Obsidian/.obsidian/plugins/*/workspace*.json
+Obsidian/.trash/
+
+# --- Plugin binaries: diunduh via GUI, jangan commit ---
+Obsidian/.obsidian/plugins/*/main.js
+Obsidian/.obsidian/plugins/*/styles.css
+Obsidian/.obsidian/plugins/*/manifest.json
+Obsidian/.obsidian/plugins/*/versions.json
+
+# --- OS / editor ---
 .DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

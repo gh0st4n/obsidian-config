@@ -1,0 +1,47 @@
+/* =========================================
+   T4n OS / Cyberpunk Neon Theme Snippet
+   ========================================= */
+
+/* 1. Neon Green Window Border */
+body {
+    border: 2px solid #00ff41; 
+}
+
+/* 2. Magenta/Pink Accent Color */
+.theme-dark {
+    --interactive-accent: #ff00ff;
+    --interactive-accent-hover: #cc00cc;
+    --text-accent: #ff00ff;
+    --text-accent-hover: #ff66ff;
+    --tag-background: rgba(255, 0, 255, 0.1);
+    --tag-color: #ff00ff;
+}
+
+/* 3. Custom Empty State Buttons (New note, New canvas, dll) */
+.empty-state-action {
+    background-color: transparent;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.empty-state-action:hover {
+    border-color: #ff00ff;
+    box-shadow: 0 0 8px rgba(255, 0, 255, 0.4);
+}
+
+/* 4. Graph View Neon Overrides */
+.graph-view.color-fill {
+    color: #ff00ff;
+}
+.graph-view.color-line {
+    color: #00ff41;
+}
+
+/* 5. Sidebar Borders (Neon Green Fade) */
+.workspace-split.mod-left-split {
+    border-right: 1px solid rgba(0, 255, 65, 0.2);
+}
+.workspace-split.mod-right-split {
+    border-left: 1px solid rgba(0, 255, 65, 0.2);
+}

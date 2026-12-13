@@ -1,0 +1,10 @@
+{
+  "showRibbon": false,
+  "accentColor": "#ff00ff",
+  "theme": "obsidian",
+  "baseFontSize": 16,
+  "translucency": false,
+  "enabledCssSnippets": [
+    "t4n-neon"
+  ]
+}
